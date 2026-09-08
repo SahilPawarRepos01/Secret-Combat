@@ -15,8 +15,10 @@ public class PlayerAnimation : MonoBehaviour
     {
         if (playerAnim != null)
         {
-            playerAnim.SetBool("isSwordRunning", false);
+            playerAnim.SetBool("isWeaponise", false);
+            //playerAnim.SetBool("isSwordRunning", false);
             playerAnim.SetBool("isJumping", false);
+            //playerAnim.SetBool("isSwordRunning", false);
             playerAnim.SetBool("isRunning", false);
         }
     }
@@ -26,9 +28,10 @@ public class PlayerAnimation : MonoBehaviour
     {
         if (playerAnim != null)
         {
+            playerAnim.SetBool("isJumping", false);
+            playerAnim.SetBool("isWeaponise", true);
             playerAnim.SetBool("isRunning", false);
-            playerAnim.SetBool("isSwordJumping", false);
-            playerAnim.SetBool("isSwordRunning", false);
+            //playerAnim.SetBool("isSwordRunning", false);
         }
     }
 
@@ -37,8 +40,9 @@ public class PlayerAnimation : MonoBehaviour
     {
         if (playerAnim != null )
         {
-            //playerAnim.SetBool("isJumping", false);
-            playerAnim.SetBool("isSwordRunning", false);
+            playerAnim.SetBool("isJumping", false);
+            //playerAnim.SetBool("isSwordRunning", false);
+            playerAnim.SetBool("isWeaponise", false);
             playerAnim.SetBool("isRunning", true);
         }
     }
@@ -48,9 +52,10 @@ public class PlayerAnimation : MonoBehaviour
     {
         if (playerAnim != null )
         {
-            //playerAnim.SetBool("isJumping", false);
-            playerAnim.SetBool("isRunning", false);
-            playerAnim.SetBool("isSwordRunning", true);
+            playerAnim.SetBool("isJumping", false);
+            //playerAnim.SetBool("isRunning", false);
+            playerAnim.SetBool("isWeaponise", true);
+            playerAnim.SetBool("isRunning", true);
         }
     }
 
@@ -58,6 +63,7 @@ public class PlayerAnimation : MonoBehaviour
     {
         if (playerAnim != null)
         {
+            playerAnim.SetBool("isWeaponise", false);
             playerAnim.SetBool("isJumping", true);
         }
     }
@@ -67,7 +73,8 @@ public class PlayerAnimation : MonoBehaviour
     {
         if (playerAnim != null)
         {
-            playerAnim.SetBool("isSwordJumping", true);
+            playerAnim.SetBool("isWeaponise", true);
+            playerAnim.SetBool("isJumping", true);
         }
     }
 
@@ -76,7 +83,18 @@ public class PlayerAnimation : MonoBehaviour
     {
         if (playerAnim != null)
         {
-            playerAnim.SetBool("isSwordStriking", true);
+            playerAnim.SetBool("isWeaponise", true);
+            playerAnim.SetTrigger("isSwordStrike");
+        }
+    }
+
+    // Slashing with Sword
+    public void SwordSlash()
+    {
+        if (playerAnim != null)
+        {
+            playerAnim.SetBool("isWeaponise", true);
+            playerAnim.SetTrigger("isSwordSlash");
         }
     }
 
