@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2025951423974895249}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Overlap GroundCheck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 5396895882221808644}
   - component: {fileID: 6663894925289200238}
   - component: {fileID: 5407206173087569134}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -117,7 +117,7 @@ MonoBehaviour:
     m_Bits: 2048
   groundcheck: {fileID: 2025951423974895249}
   playerOverlapRadius: 0.2
-  jumpForce: 11.5
+  jumpForce: 12.5
   enemyLayermask:
     serializedVersion: 2
     m_Bits: 256
@@ -166,7 +166,7 @@ GameObject:
   - component: {fileID: 4806284415627358433}
   - component: {fileID: 3755410686468479797}
   - component: {fileID: 581626241518846439}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ninja
   m_TagString: Untagged
   m_Icon: {fileID: 0}
