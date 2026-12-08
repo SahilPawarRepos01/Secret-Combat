@@ -16,6 +16,10 @@ public class E2 : MonoBehaviour
     private float enemySpeed;
     private float enemyAttackZone;
 
+    // Patrol 
+    [SerializeField] private Transform[] patrolPoints;
+    private int nextPatrolPoint= 1;
+
     private void Start()
     {
         enemyyRB = GetComponent<Rigidbody2D>();
@@ -25,7 +29,8 @@ public class E2 : MonoBehaviour
 
     private void Update()
     {
-        Chase();
+        // Chase();
+        PatrolPoint();
     }
 
     private void Chase()
@@ -60,7 +65,6 @@ public class E2 : MonoBehaviour
         if (distance > enemyAttackZone)
         {
             
-            
             if (isPlayerOnGround)
             {
                 enemyyRB.linearVelocity = new Vector2(direction * enemySpeed, enemyyRB.linearVelocity.y);
@@ -87,5 +91,20 @@ public class E2 : MonoBehaviour
         enemyGrounded = false;
         enemyyRB.linearVelocity = new Vector2(0, enemyJump);
         enemyGrounded = true;
+    }
+
+    private void PatrolPoint()
+    {
+        float distancePatrol = Vector2.Distance(transform.position, patrolPoints[nextPatrolPoint].transform.position);
+        transform.position = Vector2.MoveTowards(transform.position, patrolPoints[nextPatrolPoint].transform.position,enemySpeed * Time.deltaTime);
+
+        if (distancePatrol < 1.5)
+        {
+            nextPatrolPoint++;
+            if (nextPatrolPoint == patrolPoints.Length)
+            {
+                nextPatrolPoint = 0;
+            }
+        }
     }
 }

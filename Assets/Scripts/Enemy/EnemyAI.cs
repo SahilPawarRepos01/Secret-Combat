@@ -8,14 +8,15 @@ public class EnemyAI : MonoBehaviour
     Animator animEnemy;
     SpriteRenderer spriteRenderer;
 
+    // Jump
+    [SerializeField] private float jumpForce = 5f;
+
+
     [Header("Ground Check")]
     [SerializeField] Transform enemyGroundCheck;
     [SerializeField] private float groundCheckRadius = 0.2f;
     [SerializeField] private LayerMask groundLayerMask;
     private bool isGrounded;
-    
-    
-    [SerializeField] private float jumpForce = 5f;
 
     [Header("Chase")]
     [SerializeField] Transform playerTargetTransform;
@@ -64,6 +65,11 @@ public class EnemyAI : MonoBehaviour
     private void Flip()
     {
         spriteRenderer.flipX = true;
+    }
+
+    private void EnemyJump()
+    {
+        enemyRB.linearVelocity = new Vector2(0,jumpForce);
     }
 
     private void Movement()
@@ -135,5 +141,10 @@ public class EnemyAI : MonoBehaviour
         Gizmos.DrawWireSphere(patrolpoint2.position, 0.5f);
         Gizmos.DrawWireSphere(patrolpoint3.position, 0.5f);
         Gizmos.DrawWireSphere(patrolpoint4.position, 0.5f);*/
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        EnemyJump();
     }
 }

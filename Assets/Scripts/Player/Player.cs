@@ -158,7 +158,7 @@ public class Player : MonoBehaviour
             isGrounded = Physics2D.OverlapCircle(groundcheck.position, playerOverlapRadius, groundLayerMask);
         }
         // Player Jump with Rigidbody           *******      
-        if (Input.GetKeyDown(KeyCode.W) && isGrounded || Input.GetKeyDown(KeyCode.Space) && isGrounded)
+        if (Input.GetKeyDown(KeyCode.W) && isGrounded || Input.GetKeyDown(KeyCode.UpArrow) && isGrounded)
         {
             //verticalVelocity = jumpForce;
             isGrounded = false;
@@ -244,6 +244,8 @@ public class Player : MonoBehaviour
         {
             attackDirection = Vector2.right;
         }
+
+        float slash = 20f;
             
         // Sword Attack
         RaycastHit2D hit;
@@ -262,10 +264,22 @@ public class Player : MonoBehaviour
             isWeaponise = false;
         }
 
-        if (Input.GetButtonDown("Fire1") && isWeaponise == true)
+        if (isWeaponise == true && Input.GetButtonDown("Fire1") || isWeaponise == true && Input.GetKeyDown(KeyCode.Space))
         {
             Debug.Log("FIREEE");
 
+            if (hit.collider != null)
+            {
+                enemy.EnemyHealth();
+                Debug.Log("Enemy Hit");
+            }
+            if (playerAnimation != null)
+            {
+                playerAnimation.SwordSlash();
+            }
+        }
+        if (Input.GetKeyDown(KeyCode.S) && isWeaponise == true)
+        {
             if (hit.collider != null)
             {
                 enemy.EnemyHealth();

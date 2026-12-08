@@ -17,5 +17,5 @@ MonoBehaviour:
   nextAttackDuration: 3
   enemyAttackZone: 2
   enemyReactZone: 16.05
-  enemySpeed: 2
+  enemySpeed: 4
   enemyHealth: 200
